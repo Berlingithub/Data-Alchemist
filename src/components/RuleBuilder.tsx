@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Box, Paper, Typography, Button, Stack, TextField, MenuItem, IconButton } from '@mui/material';
 import { Rule, RuleType } from '../types/rule';
+import { parseRuleFromText } from '../utils/nlp';
 
 const ruleTypes: { value: RuleType; label: string }[] = [
   { value: 'co-run', label: 'Co-run (Tasks run together)' },
@@ -44,14 +45,23 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ rules, onRulesChange }) => {
     onRulesChange(rules.filter(r => r.id !== id));
   };
 
-  // For now, plain English input just adds a rule with type 'pattern-match' and the input as description
   const handlePlainAdd = () => {
     if (!plainInput) return;
-    const deterministicId = `pattern-match-${plainInput.replace(/\s+/g, '-').toLowerCase()}-${rules.length + 1}`;
+    const parsed = parseRuleFromText(plainInput);
+    if (parsed) {
+      onRulesChange([
+        ...rules,
+        parsed.rule,
+      ]);
+      setPlainInput('');
+      return;
+    }
+    // Fallback to pattern-match when parsing fails
+    const fallbackId = `pattern-match-${plainInput.replace(/\s+/g, '-').toLowerCase()}-${rules.length + 1}`;
     onRulesChange([
       ...rules,
       {
-        id: deterministicId,
+        id: fallbackId,
         type: 'pattern-match',
         description: plainInput,
         config: {},

@@ -17,6 +17,7 @@ import { Worker } from "../types/worker";
 import { Task } from "../types/task";
 import { Rule } from "../types/rule";
 import { validateClients, validateWorkers, validateTasks } from "../utils/validation";
+import { parseDataModification, parseRuleFromText } from "../utils/nlp";
 
 function Home() {
   const [clients, setClients] = React.useState<Client[] | null>(null);
@@ -152,6 +153,34 @@ function Home() {
     return "I understand you're asking about the data. Since AI features are not fully configured, I can help you navigate the interface. You can upload data files, edit them in the grids, create business rules, and export your results. For full AI assistance, please configure your OpenAI API key.";
   };
 
+  // Simple heuristic rule recommendations from clients' RequestedTaskIDs
+  const computeRuleRecommendations = React.useCallback((): AISuggestion[] => {
+    if (!clients) return [];
+    const pairs = new Map<string, number>();
+    for (const c of clients) {
+      if (!c.RequestedTaskIDs) continue;
+      const ids = c.RequestedTaskIDs.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+          const key = [ids[i], ids[j]].sort().join("+");
+          pairs.set(key, (pairs.get(key) || 0) + 1);
+        }
+      }
+    }
+    const strongPairs = Array.from(pairs.entries())
+      .filter(([, count]) => count >= 2)
+      .slice(0, 5);
+    return strongPairs.map(([key]) => {
+      const [a, b] = key.split("+");
+      return {
+        id: `suggest-co-run-${a}-${b}`,
+        message: `Multiple clients request ${a} and ${b} together. Add a co-run rule?`,
+        onAccept: () => setRules((prev) => [...prev, { id: `co-run-${a}-${b}`, type: "co-run", description: `Co-run ${a} and ${b}`, config: { taskIds: [a, b] } }]),
+        onIgnore: () => setAiSuggestions((prev) => prev.filter((s) => s.id !== `suggest-co-run-${a}-${b}`)),
+      } as AISuggestion;
+    });
+  }, [clients]);
+
   // Handle AI bar submit
   const handleAiSubmit = async (query: string) => {
     setAiLoading(true);
@@ -161,6 +190,29 @@ function Home() {
     
     try {
       let response: string;
+
+      // First, try to parse a direct data modification command locally
+      const modification = parseDataModification(query);
+      if (modification) {
+        const { entity, idField, idValue, field, value } = modification;
+        if (entity === "Clients" && clients) {
+          setClients(clients.map((c) => (String((c as any)[idField]).toUpperCase() === idValue ? { ...c, [field]: value as any } : c)) as Client[]);
+          response = `Updated ${entity.slice(0, -1)} ${idValue}: set ${field} to ${String(value)}.`;
+        } else if (entity === "Workers" && workers) {
+          setWorkers(workers.map((w) => (String((w as any)[idField]).toUpperCase() === idValue ? { ...w, [field]: value as any } : w)) as Worker[]);
+          response = `Updated ${entity.slice(0, -1)} ${idValue}: set ${field} to ${String(value)}.`;
+        } else if (entity === "Tasks" && tasks) {
+          setTasks(tasks.map((t) => (String((t as any)[idField]).toUpperCase() === idValue ? { ...t, [field]: value as any } : t)) as Task[]);
+          response = `Updated ${entity.slice(0, -1)} ${idValue}: set ${field} to ${String(value)}.`;
+        } else {
+          response = `Could not find ${entity.slice(0, -1)} ${idValue} to update.`;
+        }
+        setAiResponse(response);
+        // Also surface recommendations, if any
+        const recs = computeRuleRecommendations();
+        if (recs.length) setAiSuggestions(recs);
+        return;
+      }
       
       if (hasOpenAIKey) {
         // Try to use OpenAI
@@ -177,24 +229,9 @@ function Home() {
       
       setAiResponse(response);
       
-      // Show suggestions based on response
-      if (response.toLowerCase().includes('co-run') || response.toLowerCase().includes('rule')) {
-        setAiSuggestions([
-          {
-            id: 'rule-suggestion-1',
-            message: 'Would you like to add a business rule?',
-            onAccept: () => {
-              setRules(prev => [...prev, {
-                id: `rule-suggestion-${prev.length + 1}`,
-                type: 'co-run',
-                description: 'New co-run rule',
-                config: { taskIds: [] }
-              }]);
-            },
-            onIgnore: () => setAiSuggestions([]),
-          },
-        ]);
-      }
+      // Heuristic suggestions based on current data
+      const recs = computeRuleRecommendations();
+      if (recs.length) setAiSuggestions(recs);
     } catch (e) {
       setError('Error processing your request. Please try again.');
     } finally {
