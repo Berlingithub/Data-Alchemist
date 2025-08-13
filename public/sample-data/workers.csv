@@ -1,0 +1,21 @@
+WorkerID,WorkerName,Skills,AvailableSlots,MaxLoadPerPhase,WorkerGroup,QualificationLevel
+W1,John Smith,"JavaScript,React,Node.js",8,3,Sales,Senior
+W2,Sarah Johnson,"Python,Django,SQL",6,2,Engineering,Junior
+W3,Mike Davis,"Java,Spring,Microservices",10,4,Engineering,Senior
+W4,Emily Wilson,"JavaScript,Angular,TypeScript",7,3,Frontend,Intermediate
+W5,David Brown,"Python,Flask,PostgreSQL",5,2,Backend,Junior
+W6,Lisa Anderson,"React,Redux,GraphQL",9,3,Frontend,Senior
+W7,Tom Martinez,"Java,Kotlin,Android",8,3,Mobile,Intermediate
+W8,Jessica Lee,"Python,Data Science,ML",6,2,Analytics,Senior
+W9,Alex Chen,"JavaScript,Vue.js,CSS",7,3,Frontend,Intermediate
+W10,Rachel Green,"Java,Spring Boot,MySQL",9,4,Backend,Senior
+W11,Chandler Bing,"Python,Django,REST API",6,2,Engineering,Junior
+W12,Monica Geller,"JavaScript,React Native",8,3,Mobile,Intermediate
+W13,Ross Geller,"Java,Microservices,Docker",10,4,DevOps,Senior
+W14,Phoebe Buffay,"Python,Flask,SQLite",5,2,Backend,Junior
+W15,Joey Tribbiani,"JavaScript,Node.js,Express",7,3,Fullstack,Intermediate
+W16,Gunther,"Java,Spring,PostgreSQL",8,3,Backend,Senior
+W17,Janice,"Python,Pandas,NumPy",6,2,Data,Intermediate
+W18,Richard,"JavaScript,TypeScript,Angular",9,3,Frontend,Senior
+W19,Carol,"Java,Kotlin,Android",7,3,Mobile,Intermediate
+W20,Ben,"Python,Django,Redis",6,2,Backend,Junior

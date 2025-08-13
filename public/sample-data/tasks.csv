@@ -1,0 +1,55 @@
+TaskID,TaskName,Category,Duration,RequiredSkills,PreferredPhases,MaxConcurrent
+T1,User Authentication,Backend,2,"Java,Spring",1,3,3
+T2,Database Migration,Backend,1,"Python,SQL",2,2,2
+T3,API Documentation,Frontend,1,"JavaScript,React",1,2,5
+T4,Payment Integration,Backend,3,"Java,Spring,Payment API",2,3,2
+T5,Email Service,Backend,1,"Python,SMTP",1,3,4
+T6,Mobile App UI,Mobile,2,"JavaScript,React Native",2,3,3
+T7,Data Analytics,Analytics,2,"Python,Pandas",3,4,2
+T8,Load Testing,DevOps,1,"Java,Performance Testing",2,3,3
+T9,User Onboarding,Frontend,1,"JavaScript,React",1,2,4
+T10,API Gateway,Backend,2,"Java,Spring Cloud",2,3,2
+T11,Report Generation,Analytics,1,"Python,Matplotlib",3,4,3
+T12,Error Monitoring,DevOps,1,"JavaScript,Error Tracking",2,3,2
+T13,Search Functionality,Backend,2,"Java,Elasticsearch",1,3,3
+T14,File Upload,Frontend,1,"JavaScript,File API",2,3,4
+T15,Notification System,Backend,2,"Python,WebSockets",1,3,2
+T16,Data Export,Analytics,1,"Python,CSV Export",3,4,3
+T17,User Dashboard,Frontend,2,"JavaScript,React,D3.js",1,2,3
+T18,Authentication UI,Frontend,1,"JavaScript,React",2,3,4
+T19,Database Backup,DevOps,1,"Python,Backup Scripts",3,4,2
+T20,API Rate Limiting,Backend,1,"Java,Rate Limiting",2,3,3
+T21,User Profile,Frontend,1,"JavaScript,React",1,2,4
+T22,Payment UI,Frontend,1,"JavaScript,Payment API",2,3,3
+T23,Data Validation,Backend,1,"Java,Validation",1,3,4
+T24,Mobile Push Notifications,Mobile,1,"JavaScript,Push API",2,3,3
+T25,Log Analysis,Analytics,2,"Python,Log Parsing",3,4,2
+T26,User Permissions,Backend,1,"Java,Authorization",1,3,3
+T27,Data Import,Analytics,1,"Python,Data Processing",3,4,4
+T28,API Testing,DevOps,1,"Java,Testing",2,3,3
+T29,User Feedback,Frontend,1,"JavaScript,React",1,2,4
+T30,Database Optimization,Backend,2,"SQL,Performance",2,3,2
+T31,Real-time Chat,Backend,3,"Python,WebSockets",1,3,2
+T32,File Management,Frontend,1,"JavaScript,File System",2,3,3
+T33,Data Visualization,Analytics,2,"Python,D3.js",3,4,2
+T34,User Settings,Frontend,1,"JavaScript,React",1,2,4
+T35,API Security,Backend,2,"Java,Security",2,3,2
+T36,Performance Monitoring,DevOps,1,"JavaScript,Monitoring",2,3,3
+T37,Data Backup,Analytics,1,"Python,Backup",3,4,2
+T38,User Analytics,Analytics,2,"Python,Analytics",3,4,3
+T39,API Versioning,Backend,1,"Java,Versioning",2,3,3
+T40,Mobile Analytics,Mobile,1,"JavaScript,Analytics",2,3,4
+T41,Database Replication,Backend,2,"SQL,Replication",2,3,2
+T42,User Support,Frontend,1,"JavaScript,Support UI",1,2,4
+T43,Data Migration,Analytics,2,"Python,Data Migration",3,4,2
+T44,API Documentation UI,Frontend,1,"JavaScript,Documentation",2,3,3
+T45,User Training,Frontend,1,"JavaScript,Training UI",1,2,4
+T46,Database Monitoring,DevOps,1,"Python,Monitoring",3,4,3
+T47,API Performance,Backend,2,"Java,Performance",2,3,2
+T48,User Survey,Frontend,1,"JavaScript,Survey UI",1,2,4
+T49,Data Archiving,Analytics,1,"Python,Archiving",3,4,2
+T50,API Compliance,Backend,1,"Java,Compliance",2,3,3
+T51,User Onboarding Email,Backend,1,"Python,Email",1,3,4
+T60,Advanced Analytics,Analytics,3,"Python,ML,Statistics",3,4,1
+TX,Experimental Feature,Frontend,1,"JavaScript,Experimental",1,2,2
+
